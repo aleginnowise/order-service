@@ -54,22 +54,41 @@ public class OrderServiceImpl implements OrderService {
     public OrderWithUserDTO get(UUID id) {
         Order order = orderRepository.findById(id).orElseThrow(() -> new EntityNotFoundException("order_not_found"));
         OrderWithUserDTO dto = orderMapper.toWithUserDTO(order);
-        return enrichWithUser(dto, null);
+        if (order.getUserId() != null) {
+            OrderWithUserDTO.UserDTO user = userClient.getById(order.getUserId());
+            dto.setUser(user);
+            dto.setUserEmail(user != null ? user.getEmail() : null);
+        }
+        return dto;
     }
 
     @Override
     public List<OrderWithUserDTO> getByIds(Collection<UUID> ids) {
         return orderRepository.findAllById(ids).stream()
-                .map(orderMapper::toWithUserDTO)
-                .map(dto -> enrichWithUser(dto, null))
+                .map(o -> {
+                    OrderWithUserDTO dto = orderMapper.toWithUserDTO(o);
+                    if (o.getUserId() != null) {
+                        OrderWithUserDTO.UserDTO user = userClient.getById(o.getUserId());
+                        dto.setUser(user);
+                        dto.setUserEmail(user != null ? user.getEmail() : null);
+                    }
+                    return dto;
+                })
                 .toList();
     }
 
     @Override
     public List<OrderWithUserDTO> getByStatuses(Collection<OrderStatus> statuses) {
         return orderRepository.findAllByStatusIn(statuses).stream()
-                .map(orderMapper::toWithUserDTO)
-                .map(dto -> enrichWithUser(dto, null))
+                .map(o -> {
+                    OrderWithUserDTO dto = orderMapper.toWithUserDTO(o);
+                    if (o.getUserId() != null) {
+                        OrderWithUserDTO.UserDTO user = userClient.getById(o.getUserId());
+                        dto.setUser(user);
+                        dto.setUserEmail(user != null ? user.getEmail() : null);
+                    }
+                    return dto;
+                })
                 .toList();
     }
 

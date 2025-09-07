@@ -11,6 +11,7 @@ import java.util.UUID;
 @Mapper(componentModel = "spring")
 public interface OrderItemMapper {
     @Mapping(source = "itemId", target = "item")
+    @Mapping(target = "order", ignore = true)
     OrderItem toEntity(OrderItemDTO dto);
 
     @Mapping(source = "item.id", target = "itemId")
