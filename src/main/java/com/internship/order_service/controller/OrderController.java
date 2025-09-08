@@ -1,7 +1,7 @@
 package com.internship.order_service.controller;
 
 import com.internship.order_service.dto.OrderDTO;
-import com.internship.order_service.dto.OrderWithUserDTO;
+import com.internship.order_service.dto.OrderDTOWithUser;
 import com.internship.order_service.model.OrderStatus;
 import com.internship.order_service.service.OrderService;
 import jakarta.validation.Valid;
@@ -32,28 +32,28 @@ public class OrderController {
     }
 
     @PostMapping
-    public ResponseEntity<OrderWithUserDTO> create(@Valid @RequestBody OrderDTO dto) {
-        OrderWithUserDTO created = orderService.create(dto);
+    public ResponseEntity<OrderDTOWithUser> create(@Valid @RequestBody OrderDTO dto) {
+        OrderDTOWithUser created = orderService.create(dto);
         return ResponseEntity.created(URI.create("/orders/" + created.getId())).body(created);
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<OrderWithUserDTO> get(@PathVariable UUID id) {
+    public ResponseEntity<OrderDTOWithUser> get(@PathVariable UUID id) {
         return ResponseEntity.ok(orderService.get(id));
     }
 
     @GetMapping(params = "ids")
-    public ResponseEntity<List<OrderWithUserDTO>> getByIds(@RequestParam List<UUID> ids) {
+    public ResponseEntity<List<OrderDTOWithUser>> getByIds(@RequestParam List<UUID> ids) {
         return ResponseEntity.ok(orderService.getByIds(ids));
     }
 
     @GetMapping(params = "statuses")
-    public ResponseEntity<List<OrderWithUserDTO>> getByStatuses(@RequestParam List<OrderStatus> statuses) {
+    public ResponseEntity<List<OrderDTOWithUser>> getByStatuses(@RequestParam List<OrderStatus> statuses) {
         return ResponseEntity.ok(orderService.getByStatuses(statuses));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<OrderWithUserDTO> update(@PathVariable UUID id, @Valid @RequestBody OrderDTO dto) {
+    public ResponseEntity<OrderDTOWithUser> update(@PathVariable UUID id, @Valid @RequestBody OrderDTO dto) {
         return ResponseEntity.ok(orderService.update(id, dto));
     }
 

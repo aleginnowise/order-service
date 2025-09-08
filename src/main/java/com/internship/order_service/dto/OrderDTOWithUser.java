@@ -14,7 +14,7 @@ import java.util.UUID;
 @NoArgsConstructor
 @Getter
 @Setter
-public class OrderWithUserDTO {
+public class OrderDTOWithUser {
     private UUID id;
     private String userEmail;
     private OrderStatus status;

@@ -5,7 +5,7 @@ import com.github.tomakehurst.wiremock.WireMockServer;
 import com.github.tomakehurst.wiremock.client.WireMock;
 import com.internship.order_service.dto.OrderDTO;
 import com.internship.order_service.dto.OrderItemDTO;
-import com.internship.order_service.dto.OrderWithUserDTO;
+import com.internship.order_service.dto.OrderDTOWithUser;
 import com.internship.order_service.model.OrderStatus;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
@@ -40,6 +40,7 @@ class OrderControllerIntegrationTest {
 
     @Container
     @ServiceConnection
+    @SuppressWarnings("resource")
     static PostgreSQLContainer<?> postgres = new PostgreSQLContainer<>("postgres:15-alpine")
             .withDatabaseName("orders")
             .withUsername("postgres")
@@ -70,14 +71,13 @@ class OrderControllerIntegrationTest {
     void setup() throws Exception {
         stubFor(get(urlPathMatching("/101FM/users/.*")).willReturn(aResponse().withStatus(200)
                 .withHeader("Content-Type", "application/json")
-                .withBody(objectMapper.writeValueAsString(new OrderWithUserDTO.UserDTO(UUID.randomUUID(), "John", "Doe", "john@mail.com")))));
+                .withBody(objectMapper.writeValueAsString(new OrderDTOWithUser.UserDTO(UUID.randomUUID(), "John", "Doe", "john@mail.com")))));
         stubFor(get(urlPathMatching("/101FM/users/email/.*")).willReturn(aResponse().withStatus(200)
                 .withHeader("Content-Type", "application/json")
-                .withBody(objectMapper.writeValueAsString(new OrderWithUserDTO.UserDTO(UUID.randomUUID(), "John", "Doe", "john@mail.com")))));
+                .withBody(objectMapper.writeValueAsString(new OrderDTOWithUser.UserDTO(UUID.randomUUID(), "John", "Doe", "john@mail.com")))));
 
-        // Ensure items exist
-        UUID itemA = insertItem("USB Cable", 999);
-        UUID itemB = insertItem("Keyboard", 4990);
+        insertItem("USB Cable", 999);
+        insertItem("Keyboard", 4990);
     }
 
     @Test
@@ -94,7 +94,7 @@ class OrderControllerIntegrationTest {
                 .andExpect(status().isCreated())
                 .andReturn();
 
-        OrderWithUserDTO created = objectMapper.readValue(res.getResponse().getContentAsString(), OrderWithUserDTO.class);
+        OrderDTOWithUser created = objectMapper.readValue(res.getResponse().getContentAsString(), OrderDTOWithUser.class);
         assertThat(created.getUser()).isNotNull();
         assertThat(created.getItems()).hasSize(1);
 

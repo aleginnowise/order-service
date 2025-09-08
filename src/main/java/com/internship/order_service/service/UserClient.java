@@ -1,6 +1,6 @@
 package com.internship.order_service.service;
 
-import com.internship.order_service.dto.OrderWithUserDTO;
+import com.internship.order_service.dto.OrderDTOWithUser;
 import java.util.UUID;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
@@ -17,19 +17,19 @@ public class UserClient {
         this.restClient = RestClient.builder().baseUrl(baseUrl).build();
     }
 
-    public OrderWithUserDTO.UserDTO getByEmail(String email) {
-        ResponseEntity<OrderWithUserDTO.UserDTO> resp = restClient.get()
+    public OrderDTOWithUser.UserDTO getByEmail(String email) {
+        ResponseEntity<OrderDTOWithUser.UserDTO> resp = restClient.get()
                 .uri("/101FM/users/email/{email}", email)
                 .retrieve()
-                .toEntity(OrderWithUserDTO.UserDTO.class);
+                .toEntity(OrderDTOWithUser.UserDTO.class);
         return resp.getBody();
     }
 
-    public OrderWithUserDTO.UserDTO getById(UUID id) {
-        ResponseEntity<OrderWithUserDTO.UserDTO> resp = restClient.get()
+    public OrderDTOWithUser.UserDTO getById(UUID id) {
+        ResponseEntity<OrderDTOWithUser.UserDTO> resp = restClient.get()
                 .uri("/101FM/users/{id}", id)
                 .retrieve()
-                .toEntity(OrderWithUserDTO.UserDTO.class);
+                .toEntity(OrderDTOWithUser.UserDTO.class);
         return resp.getBody();
     }
 }
